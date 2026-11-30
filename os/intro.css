@@ -1,0 +1,40 @@
+#intro {position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:#353047;overflow:hidden}
+#intro::backdrop {background:transparent}
+.intro-veil {position:absolute;inset:0;backdrop-filter:blur(10px);background:radial-gradient(circle at center,#f4f1ff33,#f5f1ff63)}
+.intro-entry {position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:132px;height:132px;border:0;border-radius:50%;padding:4px;background:#ffffffcc;box-shadow:0 0 0 9px #ffffff38,0 12px 46px #43345229;color:inherit}
+.intro-entry:focus-visible {outline:3px solid #785ca8;outline-offset:8px}
+.intro-entry img {display:block;position:relative;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.intro-orbit {position:absolute;inset:-39px;border:1px solid #ffffffaa;border-radius:50%;pointer-events:none;animation:intro-turn 16s linear infinite}
+@keyframes intro-turn {to {transform:rotate(360deg)}}
+.intro-pointer {position:absolute;width:20px;height:25px;pointer-events:none;filter:drop-shadow(0 2px 2px #27213b40)}
+.intro-pointer::before,.intro-pointer::after {content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 51%,58% 59%,43% 100%);background:white}
+.intro-pointer::after {inset:2px 3px 3px 2px;background:var(--ink)}
+.intro-orbit .intro-pointer {transform-origin:0 0;transform:rotate(var(--angle))}
+.intro-frame {position:absolute;transform-origin:top left;border:1.5px solid #875bd9;background:#a388dc12;pointer-events:none}
+.intro-cross::before,.intro-cross::after {clip-path:none;background:var(--ink);inset:auto}
+.intro-cross::before {width:15px;height:2px;left:-7px;top:-1px}
+.intro-cross::after {width:2px;height:15px;left:-1px;top:-7px}
+@media(prefers-reduced-motion:reduce){.intro-orbit{animation:none}}
+#intro.building .intro-entry {display:none}
+#intro.building .intro-veil {background:#f7f7fa;backdrop-filter:none}
+#intro.building:has(canvas) .intro-veil {display:none}
+#intro canvas {position:absolute;inset:0;width:100%;height:100%}
+.swarm-controls {position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:2px;background:#292631;border:1px solid #ffffff44;border-radius:12px;padding:4px;box-shadow:0 4px 24px #26113630}
+.swarm-controls button {color:white;border:0;border-radius:8px;background:transparent;padding:6px 12px;font:13px system-ui}
+.swarm-controls button:hover,.swarm-controls button:focus-visible {background:#544f60}
+
+.intro-entry {cursor:pointer;transition:box-shadow .3s ease}
+.intro-entry img {transition:transform .3s ease}
+.intro-orbit {transition:inset .36s ease,border-color .3s}
+.intro-orbit .intro-pointer {transition:transform .36s ease}
+.intro-entry.near {box-shadow:0 0 0 5px #fff9,0 0 0 12px #ba9cf94a,0 6px 48px #8058c766}
+.intro-entry.near img {transform:scale(1.035)}
+.intro-entry.near .intro-orbit {inset:-23px;border-color:#b69cdeb0;animation-play-state:paused}
+.intro-entry.near .intro-pointer {transform:rotate(calc(var(--angle) - 180deg))}
+@media (hover:none) and (prefers-reduced-motion:no-preference) {
+  .intro-entry::before {content:"";position:absolute;inset:-3px;border:2px solid #a989db;border-radius:50%;pointer-events:none;animation:intro-pulse 2.8s ease-out infinite}
+  @keyframes intro-pulse {from {transform:scale(1);opacity:.65} 75%,to {transform:scale(1.23);opacity:0}}
+}
+@media (prefers-reduced-motion:reduce) {
+  .intro-entry,.intro-entry img,.intro-orbit,.intro-orbit .intro-pointer {transition:none}
+}

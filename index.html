@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>不觉的小屋 · bujue.chat</title>
+<script>if (!location.hash && !new URLSearchParams(location.search).has('desktop')) document.documentElement.dataset.room = 'loading';</script>
+<link rel="stylesheet" href="apps/room/room.css">
+<script defer src="apps/room/entry.js"></script>
+<link rel="icon" href="os/icons/bujue.png">
+<script defer src="apps/room/arranger.js"></script><script defer src="apps/room/player.js"></script>
+<script defer src="os/vendor/controls.min.js"></script><script defer src="os/vendor/winbox.bundle.min.js"></script>
+<link rel="stylesheet" href="os/home.css"><script defer src="apps/catalog.js"></script><script defer src="apps/journal/entries.js"></script><link rel="stylesheet" href="os/intro.css"><script defer src="os/recordings.js"></script><script defer src="os/playlist.js"></script><script defer src="os/music.js"></script><script defer src="os/intro.js"></script><script defer src="os/home.js"></script>
+</head><body>
+<div id="desktop-surface">
+<main class="desktop">
+  <header class="mobile-clock"><time class="hours"></time><span class="date"></span></header>
+  <nav class="icons" aria-label="应用"></nav>
+  <button class="recent-note" hidden><small>最近更新</small><strong></strong></button>
+</main>
+<nav class="taskbar" aria-label="任务栏">
+  <fluent-button id="start" appearance="stealth" aria-label="开始" aria-expanded="false" aria-controls="start-menu" title="开始"><img class="start-mark" src="os/icons/apps-list.svg" alt=""></fluent-button>
+  <div class="tasks" aria-label="固定应用"></div>
+  <div class="tray"><time class="hours"></time><span class="date"></span></div>
+</nav>
+<section id="start-menu" popover aria-label="开始菜单"><h2>应用</h2><nav></nav></section>
+<header class="mobile-bar" hidden><md-icon-button id="back" aria-label="返回主屏幕">←</md-icon-button><strong></strong><button id="exit-game" hidden>退出游戏</button></header>
+<footer class="gesture" aria-hidden="true"><span></span></footer>
+<button type="button" id="music-toggle" hidden aria-label="播放背景音乐" title="播放背景音乐"><span class="music-note" aria-hidden="true">♫</span></button>
+<audio id="desktop-music" preload="none"></audio>
+</div>
+<button id="room-return" type="button" hidden>返回小屋</button>
+<section id="room-stage" aria-label="不觉的小屋">
+  <div id="room-preview">
+    <div class="preview-frame">
+      <a class="preview-object" data-preview="laptop" href="?desktop">笔记本</a>
+      <button class="preview-object" data-preview="box" type="button" popovertarget="preview-wait">八音盒</button>
+    </div>
+    <span id="preview-wait" popover>正在打开唱片架…</span>
+  </div>
+  <div id="room-progress" role="status"><span>正在布置小屋</span><progress max="12" value="0" aria-label="场景加载步骤"></progress></div>
+  <canvas id="room-view" aria-hidden="true"></canvas>
+  <div id="room-objects" hidden>
+    <button type="button" data-object="laptop" aria-label="打开笔记本，进入桌面"><span>笔记本</span></button>
+    <button type="button" data-object="box" aria-label="打开八音盒唱片架"><span>八音盒</span></button>
+  </div>
+  <div id="room-shelf" role="region" aria-label="八音盒唱片架" hidden>
+    <div class="shelf-head"><strong id="room-track"></strong><button id="room-play" type="button">暂停演奏</button><button id="room-back" type="button">回到书桌</button></div>
+    <details id="queue-editor"><summary>管理歌单</summary>
+      <div class="queue-actions"><label class="queue-import">导入 MP3<input id="queue-files" type="file" accept=".mp3,audio/mpeg" multiple></label><button id="queue-restore">恢复云端歌单</button></div>
+      <div class="queue-actions"><select id="queue-track" aria-label="选择要管理的曲目"></select><button id="queue-up">上移</button><button id="queue-down">下移</button><button id="queue-remove" title="从此浏览器移除选中的预制歌曲">移除</button></div>
+      <small id="queue-status" role="status"></small>
+    </details>
+    <div class="record-browser">
+      <button type="button" id="records-prev" aria-label="向前浏览唱片" aria-controls="room-records" disabled>‹</button>
+      <div id="room-records" aria-label="选择唱片"></div>
+      <button type="button" id="records-next" aria-label="向后浏览唱片" aria-controls="room-records">›</button>
+    </div>
+  </div>
+  <button id="room-skip" type="button">直接进入桌面</button>
+</section>
+<dialog id="intro" aria-label="进入不觉桌面">
+  <div class="intro-veil"></div>
+  <button class="intro-entry" type="button" aria-label="进入桌面">
+    <span class="intro-orbit" aria-hidden="true"></span>
+    <img src="os/media/entry-avatar.jpg" width="128" height="128" alt="">
+  </button>
+</dialog>
+</body></html>

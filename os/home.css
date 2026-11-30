@@ -1,0 +1,74 @@
+* { box-sizing:border-box }
+body { margin:0; font:14px "Segoe UI","Microsoft YaHei UI",system-ui,sans-serif; color:#edf5ff; background:#193458 }
+.desktop { position:fixed; inset:0; color:#353048; background:#ecebf2 url("media/bujue.webp") center / cover no-repeat }
+.icons { padding:24px 14px; display:grid; grid-auto-flow:column; grid-template-rows:repeat(auto-fill,86px); grid-auto-columns:86px; align-content:start; justify-content:start; height:calc(100% - 54px); overflow:auto }
+button { font:inherit; cursor:pointer }
+.icons button, #start-menu nav button, .tasks button { background:transparent; border:0; color:inherit; border-radius:8px; display:grid; justify-items:center; align-content:center; gap:5px; padding:6px }
+.icons button:hover { background:#ffffff22 }
+.icons img,#start-menu img { width:46px;height:46px;object-fit:contain }
+.taskbar { position:fixed; bottom:0; left:0; right:0; z-index:2147483000; height:54px; display:flex; align-items:center; justify-content:center; background:transparent; color:#21344a; gap:6px; }
+.start-mark { display:block;width:24px;height:24px }
+.tasks { display:flex; gap:3px; overflow-x:auto; max-width:60% }
+.tasks button { position:relative; width:44px; height:44px }
+.tasks button.active,.tasks button:hover { background:#ffffffd9 }
+.tasks button.running::after { content:""; position:absolute; bottom:1px; height:3px; width:7px; border-radius:4px; background:#748692 }
+.tasks button.active::after { background:#12699d; width:18px }
+.tasks img { width:27px;height:27px;object-fit:contain }
+.tray { position:absolute;right:14px;display:grid;text-align:right;font-size:12px }
+#start-menu { inset:auto 0 64px; margin:0 auto; width:min(420px,90vw); padding:20px 24px 24px; border:1px solid #fff; border-radius:14px; background:#edf3f7;color:#23394b;box-shadow:0 12px 44px #10263844 }
+#start-menu h2 { font-size:15px;margin:0 0 14px }
+#start-menu nav { display:grid;grid-template-columns:repeat(5,1fr) }
+#start-menu nav button:hover {background:#fff}
+.winbox.app-window { background:#344e67; border-radius:8px; overflow:hidden }
+.winbox.app-window.min { visibility:hidden;pointer-events:none }
+.mobile-clock,.gesture,.mobile-bar {display:none}
+.mobile .taskbar {display:none}
+.mobile .desktop { background-position:82% center }
+.mobile-clock {padding:max(38px,env(safe-area-inset-top)) 28px 20px;gap:2px}
+.mobile .mobile-clock {display:grid}
+.mobile-clock time {font:400 clamp(56px,13vw,84px)/1.05 system-ui;letter-spacing:-.06em}
+.mobile .icons {height:auto;max-height:65dvh;padding:20px;grid-auto-flow:row;grid-template: auto / repeat(4,minmax(0,1fr));gap:12px 4px}
+.mobile .icons button {min-height:77px}
+.mobile .icons img {border-radius:15px}
+.mobile .winbox.app-window {display:none}
+.mobile.in-app .winbox.mobile-current {display:block;visibility:visible;position:fixed;inset:max(56px,calc(52px + env(safe-area-inset-top))) 0 0!important;width:100%!important;height:auto!important;border:0;border-radius:0;transition:none}
+.mobile .winbox .wb-header,.mobile .winbox [class^="wb-resize"] {display:none}
+.mobile .winbox .wb-body {inset:0}
+.mobile .mobile-bar:not([hidden]) {position:fixed;inset:0 0 auto;display:flex;align-items:center;gap:12px;padding:env(safe-area-inset-top) 10px 0;min-height:max(56px,calc(52px + env(safe-area-inset-top)));background:#e5efea;color:#203c37;z-index:2147483000}
+.mobile .gesture {display:grid;place-items:center;position:fixed;bottom:max(6px,env(safe-area-inset-bottom));left:0;right:0;pointer-events:none}
+.gesture span {width:88px;height:4px;border-radius:4px;background:#e5f1e9}
+.mobile.in-app .gesture {display:none}
+@media (max-height:520px) { .mobile .mobile-clock {padding:8px 24px} .mobile-clock time {font-size:38px} .mobile .icons {grid-template-columns:repeat(5,minmax(0,1fr))} }
+
+.wb-body.embedded-profile { display:flex; flex-direction:column }
+.embedded-profile > a { align-self:flex-end; padding:6px 12px; color:#285871; font:13px system-ui }
+.wb-body.embedded-profile iframe { position:static; flex:1; min-height:0; width:100% }
+
+#exit-game { margin-inline-start:auto; border:0; border-radius:16px; background:#d3e4db; color:#203c37; padding:8px 14px }
+
+.project-grid { padding:20px; display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; color:#294050 }
+.project-grid article { display:grid; align-content:start; justify-items:center; gap:7px; padding:12px 6px; background:#f4f8fa; border-radius:12px }
+.project-grid button { display:grid; justify-items:center; gap:8px; padding:10px; border:0; border-radius:8px; background:transparent; color:inherit; font-weight:600 }
+.project-grid button:hover { background:#dfecf1 }
+.project-grid img { width:72px; height:72px; object-fit:cover; border-radius:10px }
+.project-grid article > span,.project-grid a { font-size:13px }
+.project-grid a { margin:0 6px; color:#215c76 }
+.recent-note { position:absolute; top:28px; right:28px; width:188px; padding:16px; border:1px solid #ffffffc9; border-radius:12px; background:#ffffffa8; color:#332d44; text-align:left; box-shadow:0 3px 16px #34225312 }
+.recent-note small { display:block; color:#66567b; margin-bottom:6px }
+.mobile .recent-note { position:static; margin:0 24px 18px }
+.mobile .desktop { overflow:auto }
+
+#music-toggle {position:fixed;bottom:1px;left:12px;z-index:2147483001;width:52.5px;height:52.5px;border:0;border-radius:50%;background:#ffffffa6;color:#53495d;font-size:25.5px;padding:0;line-height:1}
+#music-toggle:not(.playing)::after {content:"";position:absolute;left:50%;top:50%;width:31.5px;height:3px;border-radius:2px;background:currentColor;box-shadow:0 0 0 1px #fff;transform:translate(-50%,-50%) rotate(-48deg);pointer-events:none}
+#music-toggle.playing {color:#69429a}
+.mobile #music-toggle {bottom:max(16px,env(safe-area-inset-bottom));left:10px}
+.mobile.in-app #music-toggle {top:max(1px,env(safe-area-inset-top));right:10px;bottom:auto;left:auto}
+.mobile.in-app:has(#exit-game:not([hidden])) #music-toggle {right:105px}
+
+#music-toggle .music-note {display:inline-block;transform-origin:50% 80%}
+@media (prefers-reduced-motion:no-preference) {
+  #music-toggle.playing .music-note {animation:music-bounce 1.25s ease-in-out infinite}
+  #music-toggle.playing::before {content:"♪";position:absolute;top:9px;right:7px;font-size:12px;pointer-events:none;animation:music-float 1.25s ease-out infinite}
+  @keyframes music-bounce {0%,60%,100% {transform:translateY(0) rotate(-5deg)} 30% {transform:translateY(-3px) rotate(7deg)} 79% {transform:translateY(-1px) rotate(2deg)}}
+  @keyframes music-float {0% {opacity:0;transform:translate(-3px,6px)} 30% {opacity:.85} 100% {opacity:0;transform:translate(2px,-5px) rotate(15deg)}}
+}

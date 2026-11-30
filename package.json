@@ -1,0 +1,1 @@
+{"name":"personal-home-desktop","private":true,"scripts":{"build:ui":"esbuild os/controls.js --bundle --minify --format=iife --outfile=os/vendor/controls.min.js"},"dependencies":{"@fluentui/web-components":"2.6.1","@material/web":"2.4.1","winbox":"0.2.82"},"devDependencies":{"esbuild":"0.25.12"}}
