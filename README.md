@@ -1,5 +1,7 @@
 # Duskroom · 个人主页骨架
 
+![Duskroom 演示](docs/cover.gif)
+
 一个纯前端的个人主页骨架：**3D 黄昏书房 + 网页桌面**。打开是一间书桌近景的小屋，点笔记本进入仿 Windows 的网页桌面，点八音盒打开唱片架。无后端、无构建，静态托管即可运行。
 
 本仓库是**纯净版**：手记、歌单、社交链接、个人贴图等内容已全部清空，只保留可运行的架子，方便你填入自己的内容做成个人首页。
@@ -16,6 +18,14 @@
 ## 快速开始
 
 需要经由 HTTP 访问（`file://` 直开无法加载场景资源）。
+
+**一句话部署（Windows PowerShell 7）**：复制下面这行回车，自动下载、解压、起服务、开浏览器：
+
+```powershell
+irm https://raw.githubusercontent.com/bujue3184/duskroom/main/install.ps1 | iex
+```
+
+若你的网络访问 raw.githubusercontent.com 不稳定，可改用下方手动方式。
 
 **Windows 零依赖预览**（PowerShell 自带 HttpListener）：
 
