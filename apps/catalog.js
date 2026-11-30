@@ -1,7 +1,7 @@
 // 电脑和手机按同一顺序读取，entry 可独立替换。
 // 纯净版：社交类应用默认指向空白本地页，把 entry 换成你的主页或内容即可。
 window.desktopApps = [
-  { id: 'journal', name: '不觉手记', iconSrc: 'os/icons/bujue.png', entry: 'apps/journal/index.html' },
+  { id: 'journal', name: '手记', iconSrc: 'os/icons/bujue.png', entry: 'apps/journal/index.html' },
   { id: 'wechat', name: '微信', iconSrc: 'os/icons/wechat.png', entry: 'apps/wechat/index.html' },
   { id: 'qq', name: 'QQ', iconSrc: 'os/icons/qq.png', entry: 'apps/qq/index.html' },
   { id: 'douyin', name: '抖音', iconSrc: 'os/icons/douyin.png', entry: 'apps/douyin/index.html' },
